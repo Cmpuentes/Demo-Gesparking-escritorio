@@ -3,7 +3,7 @@ package Logica;
 import Configuracion.Session;
 import Datos.TarifasAdminResDTO;
 import Datos.TarifasAdministrativoDTO;
-import Logica.ConfiguradorApi;
+import Configuracion.ConfiguradorApi;
 import com.google.gson.Gson;
 import com.google.gson.JsonSyntaxException;
 import com.google.gson.reflect.TypeToken;

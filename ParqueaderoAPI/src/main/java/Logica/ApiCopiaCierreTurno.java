@@ -4,6 +4,7 @@
  */
 package Logica;
 
+import Configuracion.ConfiguradorApi;
 import Datos.SalidaTurnoDTO;
 import Datos.SalidaTurnoPrintDTO;
 import DatosP.Dsalidaturnop;

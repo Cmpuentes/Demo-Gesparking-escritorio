@@ -1,5 +1,6 @@
 package Logica;
 
+import Configuracion.ConfiguradorApi;
 import Datos.ApiResponse;
 import Datos.FinalizarTurnoResponse;
 import DatosP.Dinicioturnop;

@@ -15,15 +15,12 @@ import LogicaP.AplicarIcono;
 import LogicaP.Tiempopro;
 import ReporteP.SalidaTurnoReporteDTO;
 import java.awt.Desktop;
-import java.awt.HeadlessException;
 import java.awt.event.KeyEvent;
 import java.awt.event.WindowEvent;
 import java.awt.event.WindowFocusListener;
 import java.io.File;
 import java.io.IOException;
 import java.io.InputStream;
-import java.sql.Connection;
-import java.sql.SQLException;
 import java.text.NumberFormat;
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -35,7 +32,6 @@ import java.util.logging.Logger;
 import javax.swing.JFileChooser;
 import javax.swing.JFrame;
 import javax.swing.JOptionPane;
-import net.sf.jasperreports.engine.JRException;
 import net.sf.jasperreports.engine.JasperCompileManager;
 import net.sf.jasperreports.engine.JasperExportManager;
 import net.sf.jasperreports.engine.JasperFillManager;
@@ -44,24 +40,24 @@ import net.sf.jasperreports.engine.JasperReport;
 import net.sf.jasperreports.engine.data.JRBeanCollectionDataSource;
 
 public class Jfinturnop extends javax.swing.JFrame {
-
+    
     private static final long serialVersionUID = 1L;
-
+    
     public Jfinturnop() throws Exception {
         initComponents();
         AplicarIcono.icono(this, "/Imagenes/GN_Grande.png");
         agregarWindowFocusListener();
         setLocationRelativeTo(null);
         setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
-
+        
         vehiculosEnParqueo();
         inicioceros();
         mostrarTiempo();
         RealizarCalculoAutomatico();
-
+        
     }
     private final String accion = "guardar";
-
+    
     private void mostrarTiempo() {
         Tiempopro fecha = new Tiempopro();
         txtfechasalida.setText(fecha.getFechacomp() + " " + fecha.getHoracomp());
@@ -69,16 +65,16 @@ public class Jfinturnop extends javax.swing.JFrame {
 
     //COMPLETADO
     private void vehiculosEnParqueo() throws Exception {
-
+        
         IngresoService sumaParqueo = new IngresoService();
-
+        
         int resultados = sumaParqueo.contarEstadoActivo();
         //int Autos = resultados[0];
 
         txtAutos.setText(String.valueOf(resultados));
-
+        
     }
-
+    
     private void inicioceros() {
         txtidinicioturno.setVisible(false);
         txtbase.setText("0");
@@ -88,7 +84,7 @@ public class Jfinturnop extends javax.swing.JFrame {
         txtTotal_abonos.setText("0");
         txtobservaciones.setText("Nunguna");
     }
-
+    
     private void agregarWindowFocusListener() {
         this.addWindowFocusListener(new WindowFocusListener() {
             @Override
@@ -99,86 +95,118 @@ public class Jfinturnop extends javax.swing.JFrame {
                     Logger.getLogger(Jfinturnop.class.getName()).log(Level.SEVERE, null, ex);
                 }
             }
-
+            
             @Override
             public void windowLostFocus(WindowEvent e) {
                 // No hacer nada cuando la ventana pierde el foco
             }
         });
     }
-
+    
     public void actualizarTurno(String fecha_hora_inicio, String turno) {
-
+        
         txtfecha_hora_inicio.setText(fecha_hora_inicio);
         txtturno.setText(turno);
     }
 
     //COMPLETADO, EN VEREMOS
     private void RealizarCalculoAutomatico() throws Exception {
-
+        
         SessionData session = SessionStorage.loadSession();
-        int numeroTurno = 0;
-
-        if (session != null) {
-            numeroTurno = session.getNumeroTurno();
-            System.out.println("Número de turno recuperado: " + numeroTurno);
+        
+        if (session == null) {
+            JOptionPane.showMessageDialog(this,
+                    "No hay sesión activa.",
+                    "Error",
+                    JOptionPane.ERROR_MESSAGE);
+            return;
         }
-
+        
+        int numeroTurno = session.getNumeroTurno();
+        int idEmpresa = session.getIdEmpresa();
+        System.out.print("Lista de sesion" + session.toString());
+        System.out.println("Número de turno recuperado: " + numeroTurno);
+        System.out.println("Empresa recuperada: " + idEmpresa);
+        
         try {
             InicioTurnoService func = new InicioTurnoService();
             NumberFormat formatoMiles = NumberFormat.getNumberInstance(Locale.US);
 
-            InicioTurnoResponseDTO turno = func.realizarConsulta(numeroTurno);
-            if (turno != null) {
-                // Obtener datos inicio de turno.
-                txtidinicioturno.setText(String.valueOf(turno.getIdturno()));
-                txtnumero_turno.setText(String.valueOf(turno.getNumeroturno()));
-                txtfecha_hora_inicio.setText(turno.getFechainicio());
-                txtempleado.setText(turno.getEmpleado());
-                txtturno.setText(turno.getTurno());
-                txtestado.setText(turno.getEstado());
-
-                TotalesMediosPagoDTO totalesMediosPago = func.totalmedio_pagos(numeroTurno);
-
-                // Sumar los valores correspondientes de cada arreglo
-                int totalEfectivo = totalesMediosPago.getTotalEfectivo();
-                int totalTarjeta = totalesMediosPago.getTotalTarjeta();
-                int totalTransferencia = totalesMediosPago.getTotalTransferencia();
-
-                // Asignar los valores sumados a los campos de texto
-                txtefectivo.setText(formatoMiles.format(totalEfectivo));
-                txttarjeta.setText(formatoMiles.format(totalTarjeta));
-                txttransferencia.setText(formatoMiles.format(totalTransferencia));
-                txtentrega_admon.setText(formatoMiles.format(totalEfectivo));
-
-                TotalesMediosPagoAbonosDTO totalesMediosPago_abonos = func.totalmedio_pagos_abonos(numeroTurno);
-
-                int totalEfectivo_abono = (int) totalesMediosPago_abonos.getEfectivo();
-                int totalTarjeta_abono = (int) totalesMediosPago_abonos.getTarjeta();
-                int totalTransferencia_abono = (int) totalesMediosPago_abonos.getTransferencia();
-                
-                txtabonoefectivo.setText(String.valueOf(totalEfectivo_abono));
-                txtabonotarjeta.setText(String.valueOf(totalTarjeta_abono));
-                txtabonotransferencia.setText(String.valueOf(totalTransferencia_abono));
-
-                int total_abonos = totalEfectivo_abono + totalTarjeta_abono + totalTransferencia_abono;
-                txtTotal_abonos.setText(formatoMiles.format(total_abonos));
-
-                int otrosingresos = Integer.parseInt(txtotros_ingresos.getText().replace(",", ""));
-                int totalrecaudo = totalEfectivo + totalTarjeta + totalTransferencia + otrosingresos;
-                txttotal_recaudo.setText(formatoMiles.format(totalrecaudo));
+            // 🔴 AQUÍ ESTABA EL ERROR: ahora se envía idEmpresa
+            InicioTurnoResponseDTO turno
+                    = func.realizarConsulta(numeroTurno);
+            
+            if (turno == null) {
+                JOptionPane.showMessageDialog(this,
+                        "No se encontró información del turno.",
+                        "Advertencia",
+                        JOptionPane.WARNING_MESSAGE);
+                return;
             }
-        } catch (HeadlessException | SQLException ex) {
-            System.err.println("Error: " + ex.getMessage());
+
+            // ================= DATOS INICIO TURNO =================
+            txtidinicioturno.setText(String.valueOf(turno.getIdturno()));
+            txtnumero_turno.setText(String.valueOf(turno.getNumeroturno()));
+            txtfecha_hora_inicio.setText(turno.getFechainicio());
+            txtempleado.setText(turno.getEmpleado());
+            txtturno.setText(turno.getTurno());
+            txtestado.setText(turno.getEstado());
+
+            // ================= TOTALES MEDIOS DE PAGO =================
+            TotalesMediosPagoDTO totales = func.totalmedio_pagos(numeroTurno);
+            
+            int totalEfectivo = totales.getTotalEfectivo();
+            int totalTarjeta = totales.getTotalTarjeta();
+            int totalTransferencia = totales.getTotalTransferencia();
+            
+            txtefectivo.setText(formatoMiles.format(totalEfectivo));
+            txttarjeta.setText(formatoMiles.format(totalTarjeta));
+            txttransferencia.setText(formatoMiles.format(totalTransferencia));
+            txtentrega_admon.setText(formatoMiles.format(totalEfectivo));
+
+            // ================= ABONOS =================
+            TotalesMediosPagoAbonosDTO abonos
+                    = func.totalmedio_pagos_abonos(numeroTurno);
+            
+            int efectivoAbono = (int) abonos.getEfectivo();
+            int tarjetaAbono = (int) abonos.getTarjeta();
+            int transferenciaAbono = (int) abonos.getTransferencia();
+            
+            txtabonoefectivo.setText(formatoMiles.format(efectivoAbono));
+            txtabonotarjeta.setText(formatoMiles.format(tarjetaAbono));
+            txtabonotransferencia.setText(formatoMiles.format(transferenciaAbono));
+            
+            int totalAbonos = efectivoAbono + tarjetaAbono + transferenciaAbono;
+            txtTotal_abonos.setText(formatoMiles.format(totalAbonos));
+
+            // ================= TOTAL RECAUDO =================
+            int otrosIngresos = 0;
+            if (!txtotros_ingresos.getText().isEmpty()) {
+                otrosIngresos = Integer.parseInt(
+                        txtotros_ingresos.getText().replace(",", "")
+                );
+            }
+            
+            int totalRecaudo
+                    = totalEfectivo + totalTarjeta + totalTransferencia + otrosIngresos;
+            
+            txttotal_recaudo.setText(formatoMiles.format(totalRecaudo));
+            
+        } catch (Exception ex) {
+            JOptionPane.showMessageDialog(this,
+                    "Error al calcular cierre de turno:\n" + ex.getMessage(),
+                    "Error",
+                    JOptionPane.ERROR_MESSAGE);
+            ex.printStackTrace();
         }
     }
 
     //MIGRADO Y PROBANDO FUNCIONAMIENTO
     public void finalizarTurno() throws Exception {
-
+        
         SessionData session = SessionStorage.loadSession();
         int numeroTurno = 0;
-
+        
         if (session != null) {
             numeroTurno = session.getNumeroTurno();
             System.out.println("Número de turno recuperado: " + numeroTurno);
@@ -199,7 +227,7 @@ public class Jfinturnop extends javax.swing.JFrame {
         //Jinicioturnop inicio = new Jinicioturnop();
         //inicio.setVisible(true);
     }
-
+    
     @SuppressWarnings("unchecked")
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
@@ -758,10 +786,10 @@ public class Jfinturnop extends javax.swing.JFrame {
 
     //AREVISAR
     private void jButton2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton2ActionPerformed
-
+        
         SalidaTurnoRequest dts = new SalidaTurnoRequest();
         ApiFinTurnoService func = new ApiFinTurnoService();
-
+        
         dts.setEmpleado(txtempleado.getText());
         dts.setTurno(txtturno.getText());
         dts.setFechaingreso(txtfecha_hora_inicio.getText());
@@ -779,11 +807,11 @@ public class Jfinturnop extends javax.swing.JFrame {
         dts.setObservaciones(txtobservaciones.getText());
         dts.setNumeroturno(txtnumero_turno.getText());
         dts.setTotalabonos(Integer.parseInt(txtTotal_abonos.getText().replace(",", "")));
-
+        
         if (accion.equals("guardar")) {
             try {
                 if (func.insertar(dts)) {
-
+                    
                     try {
                         finalizarTurno();
                     } catch (Exception ex) {
@@ -807,7 +835,7 @@ public class Jfinturnop extends javax.swing.JFrame {
                         // ✅ 1. Llamar API y obtener DTO
                         ApiSalidaService api = new ApiSalidaService();
                         SalidaTurnoReporteDTO dto = api.obtenerCierreDesdeAPI();
-
+                        
                         if (dto == null) {
                             JOptionPane.showMessageDialog(null, "No hay cierre disponible");
                             return;
@@ -847,34 +875,34 @@ public class Jfinturnop extends javax.swing.JFrame {
                         JFileChooser fileChooser = new JFileChooser();
                         fileChooser.setDialogTitle("Guardar Reporte");
                         fileChooser.setSelectedFile(new File(dto.getEmpleado().replace("/", "-") + ".pdf"));
-
+                        
                         int userSelection = fileChooser.showSaveDialog(null);
-
+                        
                         if (userSelection == JFileChooser.APPROVE_OPTION) {
-
+                            
                             File archivoSeleccionado = fileChooser.getSelectedFile();
                             String rutaSalida = archivoSeleccionado.getAbsolutePath();
-
+                            
                             if (!rutaSalida.toLowerCase().endsWith(".pdf")) {
                                 rutaSalida += ".pdf";
                             }
-
+                            
                             JasperExportManager.exportReportToPdfFile(print, rutaSalida);
-
+                            
                             File archivo = new File(rutaSalida);
                             if (archivo.exists()) {
                                 Desktop.getDesktop().open(archivo);
                             }
-
+                            
                             JOptionPane.showMessageDialog(null, "Reporte generado en:\n" + rutaSalida);
                         }
-
+                        
                     } catch (Exception e) {
                         JOptionPane.showMessageDialog(null, "Error: " + e.getMessage());
                     }
-
+                    
                 }
-
+                
             } catch (Exception ex) {
                 Logger.getLogger(Jfinturnop.class.getName()).log(Level.SEVERE, null, ex);
             }
@@ -894,13 +922,13 @@ public class Jfinturnop extends javax.swing.JFrame {
 
         if (evt.getKeyCode() == KeyEvent.VK_ENTER) {
             NumberFormat formatoMiles = NumberFormat.getNumberInstance(Locale.US);
-
+            
             int otros_ingresos = Integer.parseInt(txtotros_ingresos.getText().replace(",", ""));
             int total_recudado = Integer.parseInt(txttotal_recaudo.getText().replace(",", ""));
-
+            
             int Nuevo_total = otros_ingresos + total_recudado;
             txttotal_recaudo.setText(formatoMiles.format(Nuevo_total));
-
+            
         }
     }//GEN-LAST:event_txtotros_ingresosKeyPressed
 

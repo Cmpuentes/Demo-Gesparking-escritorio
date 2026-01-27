@@ -1,7 +1,3 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
 package LogicaP;
 
 import DatosP.LoginRequest;
@@ -9,7 +5,7 @@ import DatosP.LoginResponse;
 import DatosP.SessionData;
 import DatosP.SessionManager;
 import DatosP.SessionStorage;
-import Logica.ConfiguradorApi;
+import Configuracion.ConfiguradorApi;
 import com.google.gson.Gson;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
@@ -34,18 +30,18 @@ public class LoginService {
     private static final Gson gson = new Gson();
 
     // Login
-    public LoginResponse login(String turno, String login, String password) throws IOException {
+    public LoginResponse login(String login, String password) throws IOException {
         URL url = new URL(BASE_URL + "/api/auth/login");
         HttpURLConnection conn = (HttpURLConnection) url.openConnection();
         conn.setRequestMethod("POST");
         conn.setRequestProperty("Content-Type", "application/json");
         conn.setDoOutput(true);
 
-        System.out.println("Datos de envío: " + turno + ", " + login + ", " + password);
+        System.out.println("Datos de envío: "  + login + ", " + password);
         // Crear LoginRequest con fecha generada
         String fecha = FechaUtil.generarFechaActual();
         System.out.println("Fecha de envío: " + fecha);
-        LoginRequest request = new LoginRequest(login, password, turno, fecha);
+        LoginRequest request = new LoginRequest(login, password);
 
         // Serializar a JSON
         String body = gson.toJson(request);
@@ -67,6 +63,8 @@ public class LoginService {
                         response.getFecha_inicio(),
                         response.getTurno(),
                         response.getNumero_turno(),
+                        response.getIdEmpresa(),
+                        response.getNombreEmpresa(),
                         false
                 );
 
@@ -110,6 +108,8 @@ public class LoginService {
                 String fechaInicio = json.has("fecha_inicio") ? json.get("fecha_inicio").getAsString() : "";
                 String turno = json.has("turno") ? json.get("turno").getAsString() : "";
                 int numeroTurno = json.has("numero_turno") ? json.get("numero_turno").getAsInt() : 0;
+                int empresa = json.has("idEmpresa") ? json.get("idEmpresa").getAsInt() : 0; 
+                String nombreEmpresa = json.has("nombreEmpresa") ? json.get("nombreEmpresa").getAsString() : "";
 
                 SessionData session = new SessionData(
                         tokenResp,
@@ -117,6 +117,8 @@ public class LoginService {
                         fechaInicio,
                         turno,
                         numeroTurno,
+                        empresa,
+                        nombreEmpresa,
                         false
                 );
 

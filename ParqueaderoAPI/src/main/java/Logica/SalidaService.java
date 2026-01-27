@@ -1,5 +1,6 @@
 package Logica;
 
+import Configuracion.ConfiguradorApi;
 import Datos.TotalesSalidaDTO;
 import DatosP.Dsalidap;
 import DatosP.SessionData;

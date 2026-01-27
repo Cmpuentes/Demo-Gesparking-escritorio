@@ -4,6 +4,7 @@
  */
 package Logica;
 
+import Configuracion.ConfiguradorApi;
 import Datos.BloqueosAdministrativoDTO;
 import Datos.BloqueosDTO;
 import com.google.gson.Gson;

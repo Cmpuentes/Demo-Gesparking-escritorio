@@ -4,6 +4,7 @@
  */
 package Logica;
 
+import Configuracion.ConfiguradorApi;
 import Datos.TarifasDTO;
 import com.google.gson.Gson;
 import java.io.BufferedReader;

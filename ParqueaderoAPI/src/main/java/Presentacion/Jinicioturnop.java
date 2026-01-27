@@ -176,7 +176,7 @@ public class Jinicioturnop extends javax.swing.JFrame {
 
             try {
                 LoginService loginService = new LoginService();
-                LoginResponse response = loginService.login(turno, login, password);
+                LoginResponse response = loginService.login(login, password);
 
                 if (response.isSuccess()) {
                     Jmenuprin.sesionIniciadaP = true;
@@ -189,6 +189,8 @@ public class Jinicioturnop extends javax.swing.JFrame {
                             response.getFecha_inicio(),
                             response.getTurno(),
                             response.getNumero_turno(),
+                            response.getIdEmpresa(),
+                            response.getNombreEmpresa(),
                             false // turnoFinalizado
                     );
                     SessionManager.getInstance().setSessionData(sessionData);
@@ -228,7 +230,7 @@ public class Jinicioturnop extends javax.swing.JFrame {
         try {
 
             LoginService loginService = new LoginService();
-            LoginResponse response = loginService.login(turno, login, password);
+            LoginResponse response = loginService.login(login, password);
 
             if (response.isSuccess()) {
                 Jmenuprin.sesionIniciadaP = true;
@@ -240,7 +242,9 @@ public class Jinicioturnop extends javax.swing.JFrame {
                         response.getNombreCompleto(),
                         response.getFecha_inicio(),
                         response.getTurno(),
+                        response.getIdEmpresa(),
                         response.getNumero_turno(),
+                        response.getNombreEmpresa(),
                         false // turnoFinalizado
                 );
                 SessionManager.getInstance().setSessionData(sessionData);

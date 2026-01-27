@@ -1,7 +1,7 @@
 package Impresionp;
 
 import Datos.SalidaTurno;
-import Logica.ConfiguradorApi;
+import Configuracion.ConfiguradorApi;
 import com.github.anastaciocintra.escpos.EscPos;
 import com.github.anastaciocintra.escpos.EscPosConst;
 import com.github.anastaciocintra.escpos.Style;

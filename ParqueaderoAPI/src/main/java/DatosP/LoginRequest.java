@@ -22,6 +22,11 @@ public class LoginRequest {
         this.fecha_inicio = fecha_inicio;
     }
 
+    public LoginRequest(String login, String password) {
+        this.login = login;
+        this.password = password;
+    }
+
     public String getLogin() {
         return login;
     }

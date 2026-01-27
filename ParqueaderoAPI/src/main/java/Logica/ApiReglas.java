@@ -1,5 +1,6 @@
 package Logica;
 
+import Configuracion.ConfiguradorApi;
 import Configuracion.Session;
 import Datos.ReglasDTO;
 import com.google.gson.Gson;
