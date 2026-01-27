@@ -4,6 +4,7 @@
  */
 package Logica;
 
+import Configuracion.ConfiguradorApi;
 import DatosP.Dbloqueos;
 import com.google.gson.Gson;
 import com.google.gson.reflect.TypeToken;

@@ -9,7 +9,7 @@ package DatosP;
  * @author Carlos Mario
  */
 public class LoginResponse {
-    
+
     private boolean success;
     private String message;
     private String token;
@@ -17,6 +17,8 @@ public class LoginResponse {
     private String fecha_inicio;
     private String turno;
     private int numero_turno;
+    private Integer idEmpresa;
+    private String nombreEmpresa;
 
     public boolean isSuccess() {
         return success;
@@ -73,6 +75,21 @@ public class LoginResponse {
     public void setNumero_turno(int numero_turno) {
         this.numero_turno = numero_turno;
     }
-    
-        
+
+    public Integer getIdEmpresa() {
+        return idEmpresa;
+    }
+
+    public void setIdEmpresa(Integer idEmpresa) {
+        this.idEmpresa = idEmpresa;
+    }
+
+    public String getNombreEmpresa() {
+        return nombreEmpresa;
+    }
+
+    public void setNombreEmpresa(String nombreEmpresa) {
+        this.nombreEmpresa = nombreEmpresa;
+    }
+
 }

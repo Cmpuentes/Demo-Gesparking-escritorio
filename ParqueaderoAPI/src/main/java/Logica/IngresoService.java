@@ -4,6 +4,7 @@
  */
 package Logica;
 
+import Configuracion.ConfiguradorApi;
 import Datos.ConteoActivoDTO;
 import Datos.SalidaConsultaDTO;
 import DatosP.Dingresop;

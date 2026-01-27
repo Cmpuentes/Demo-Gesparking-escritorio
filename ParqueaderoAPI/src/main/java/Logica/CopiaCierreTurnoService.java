@@ -4,6 +4,7 @@
  */
 package Logica;
 
+import Configuracion.ConfiguradorApi;
 import Datos.SalidaTurnoDTO;
 import Datos.SalidaTurnoPrintDTO;
 import com.github.anastaciocintra.escpos.EscPos;

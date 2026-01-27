@@ -4,6 +4,7 @@
  */
 package Logica;
 
+import Configuracion.ConfiguradorApi;
 import Datos.EmpleadoActivoDTO;
 import Datos.InicioTurnoDTO;
 import Datos.InicioTurnoResponseDTO;

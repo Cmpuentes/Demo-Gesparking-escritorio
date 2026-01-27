@@ -4,6 +4,7 @@
  */
 package Logica;
 
+import Configuracion.ConfiguradorApi;
 import Datos.SalidaDTO;
 import EstilosExcelPDF.GeneradorEstilo;
 import EstilosExcelPDF.GeneradorFuente;

@@ -4,6 +4,7 @@
  */
 package Logica;
 
+import Configuracion.ConfiguradorApi;
 import Configuracion.Session;
 import Datos.TarifasAdminResDTO;
 import Datos.TarifasAdministrativoDTO;

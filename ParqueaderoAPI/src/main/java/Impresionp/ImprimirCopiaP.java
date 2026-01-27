@@ -1,7 +1,7 @@
 package Impresionp;
 
 import DatosP.Dsalidap;
-import Logica.ConfiguradorApi;
+import Configuracion.ConfiguradorApi;
 import java.io.IOException;
 import javax.print.PrintService;
 import javax.print.PrintServiceLookup;

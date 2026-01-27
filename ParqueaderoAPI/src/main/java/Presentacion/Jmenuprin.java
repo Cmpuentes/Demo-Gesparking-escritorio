@@ -8,7 +8,6 @@ import DatosP.SessionManager;
 import DatosP.SessionStorage;
 import Diseños.Estado_Abonos;
 import Diseños.Estilo_tablas;
-import Diseños.ParkingPanel;
 import Diseños.TableActionCellEditor;
 import Diseños.TableActionCellRender;
 import Diseños.TablecActionEvent;
@@ -16,7 +15,7 @@ import Impresionp.CierreTurno;
 import Impresionp.ImprimirArqueo;
 import Logica.AbonoService;
 import Logica.ApiSalidaService;
-import Logica.ConfiguradorApi;
+import Configuracion.ConfiguradorApi;
 import Logica.IngresoService;
 import Logica.SalidaService;
 import LogicaP.AplicarIcono;
@@ -59,8 +58,6 @@ import javax.swing.JLabel;
 import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import javax.swing.JProgressBar;
-import javax.swing.JScrollPane;
-import javax.swing.JWindow;
 import javax.swing.SwingWorker;
 import javax.swing.Timer;
 import javax.swing.table.DefaultTableModel;
@@ -82,17 +79,15 @@ public class Jmenuprin extends javax.swing.JFrame {
     public static Boolean SesionIniciada = false;
     private static final long serialVersionUID = 1L;
     public static String idcliente = "";
-    private static boolean turnoRecuperadoP = false;
     public static Boolean sesionIniciadaP = false;
     private LoguinDeAdminp Javanzadop;
     private RegitrarPrepago registroPrepago;
     private Jsalidap salidaFormularioP;
     private Jabonosp abonosFormulariop;
-    private Jfinturnop salidaturnoP;
     private Jingresop ingresoFormularioP;
     public static Fzonap fcnP;
-    private JWindow ayudaWindow;
-    private int numeroTurno = 0;
+
+
     NumberFormat formatoMiles = NumberFormat.getNumberInstance(Locale.US);
 
     @SuppressWarnings("LeakingThisInConstructor")
@@ -238,8 +233,10 @@ public class Jmenuprin extends javax.swing.JFrame {
         lblnumeroturnoP.setText(String.valueOf(session.getNumeroTurno()));
         lblfechaP.setText(session.getFechaInicio());
         lblestadoP.setText("Activo");
+        lblNombreEmpresa.setText(session.getNombreEmpresa());
+        
+        System.out.println("Nombre Empresa" + lblNombreEmpresa.getText());
     }
-
     //FUNCIÓN PARA LIMPIAR LOS DATOS DE SESIÓN DE LOS LABELS
     private void limpiarSesion() {
         SessionStorage.clearSession();
@@ -634,6 +631,8 @@ public class Jmenuprin extends javax.swing.JFrame {
         PanelPrincipal = new javax.swing.JPanel();
         jLabel15 = new javax.swing.JLabel();
         lblidinicioturnoP = new javax.swing.JLabel();
+        jLabel16 = new javax.swing.JLabel();
+        lblNombreEmpresa = new javax.swing.JLabel();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
 
@@ -818,7 +817,7 @@ public class Jmenuprin extends javax.swing.JFrame {
             .addGroup(EscritorioPLayout.createSequentialGroup()
                 .addContainerGap()
                 .addGroup(EscritorioPLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(jScrollPane2, javax.swing.GroupLayout.DEFAULT_SIZE, 991, Short.MAX_VALUE)
+                    .addComponent(jScrollPane2, javax.swing.GroupLayout.DEFAULT_SIZE, 1022, Short.MAX_VALUE)
                     .addGroup(EscritorioPLayout.createSequentialGroup()
                         .addGap(9, 9, 9)
                         .addComponent(lblregistros)
@@ -975,7 +974,7 @@ public class Jmenuprin extends javax.swing.JFrame {
             .addGroup(jPanel3Layout.createSequentialGroup()
                 .addContainerGap()
                 .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(jScrollPane1, javax.swing.GroupLayout.DEFAULT_SIZE, 991, Short.MAX_VALUE)
+                    .addComponent(jScrollPane1, javax.swing.GroupLayout.DEFAULT_SIZE, 1022, Short.MAX_VALUE)
                     .addGroup(jPanel3Layout.createSequentialGroup()
                         .addComponent(jLabel33)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
@@ -1023,7 +1022,7 @@ public class Jmenuprin extends javax.swing.JFrame {
         PanelPrincipal.setLayout(PanelPrincipalLayout);
         PanelPrincipalLayout.setHorizontalGroup(
             PanelPrincipalLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 997, Short.MAX_VALUE)
+            .addGap(0, 1028, Short.MAX_VALUE)
         );
         PanelPrincipalLayout.setVerticalGroup(
             PanelPrincipalLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -1096,6 +1095,9 @@ public class Jmenuprin extends javax.swing.JFrame {
 
         lblidinicioturnoP.setText("ID_Inicioturno");
 
+        jLabel16.setFont(new java.awt.Font("Arial Black", 0, 12)); // NOI18N
+        jLabel16.setText("Empresa:");
+
         javax.swing.GroupLayout jPanel2Layout = new javax.swing.GroupLayout(jPanel2);
         jPanel2.setLayout(jPanel2Layout);
         jPanel2Layout.setHorizontalGroup(
@@ -1127,12 +1129,16 @@ public class Jmenuprin extends javax.swing.JFrame {
                                                 .addComponent(jLabel15)
                                                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)))
                                         .addComponent(lblnumeroturnoP, javax.swing.GroupLayout.PREFERRED_SIZE, 60, javax.swing.GroupLayout.PREFERRED_SIZE)))
-                                .addGap(0, 0, Short.MAX_VALUE))
+                                .addGap(0, 0, Short.MAX_VALUE)
+                                .addComponent(lblidinicioturnoP)
+                                .addGap(606, 606, 606))
                             .addGroup(jPanel2Layout.createSequentialGroup()
                                 .addComponent(lblempleadoP, javax.swing.GroupLayout.PREFERRED_SIZE, 220, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)))
-                        .addComponent(lblidinicioturnoP)
-                        .addGap(606, 606, 606))
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                                .addComponent(jLabel16)
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                                .addComponent(lblNombreEmpresa, javax.swing.GroupLayout.PREFERRED_SIZE, 60, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addGap(0, 0, Short.MAX_VALUE))))
                     .addComponent(jPanel1, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
                 .addContainerGap())
         );
@@ -1149,8 +1155,11 @@ public class Jmenuprin extends javax.swing.JFrame {
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                         .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                             .addComponent(jLabel12, javax.swing.GroupLayout.PREFERRED_SIZE, 20, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(lblempleadoP, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.PREFERRED_SIZE, 20, javax.swing.GroupLayout.PREFERRED_SIZE))
-                        .addGap(11, 11, 11)
+                            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                                .addComponent(lblempleadoP, javax.swing.GroupLayout.PREFERRED_SIZE, 20, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addComponent(jLabel16, javax.swing.GroupLayout.PREFERRED_SIZE, 20, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addComponent(lblNombreEmpresa, javax.swing.GroupLayout.PREFERRED_SIZE, 20, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                        .addGap(10, 10, 10)
                         .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                             .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                                 .addComponent(jLabel11)
@@ -1532,6 +1541,7 @@ public class Jmenuprin extends javax.swing.JFrame {
     private javax.swing.JLabel jLabel13;
     private javax.swing.JLabel jLabel14;
     private javax.swing.JLabel jLabel15;
+    private javax.swing.JLabel jLabel16;
     private javax.swing.JLabel jLabel17;
     private javax.swing.JLabel jLabel33;
     private javax.swing.JLabel jLabel34;
@@ -1551,6 +1561,7 @@ public class Jmenuprin extends javax.swing.JFrame {
     private javax.swing.JToggleButton jToggleButtonamarillo1;
     private javax.swing.JToggleButton jToggleButtonrojo1;
     private javax.swing.JToggleButton jToggleButtonverde1;
+    private static javax.swing.JLabel lblNombreEmpresa;
     private static javax.swing.JLabel lblempleadoP;
     private static javax.swing.JLabel lblestadoP;
     public static javax.swing.JLabel lblfechaP;

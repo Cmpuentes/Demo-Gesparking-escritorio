@@ -1,5 +1,6 @@
 package Logica;
 
+import Configuracion.ConfiguradorApi;
 import DatosP.Dinicioturnop;
 import DatosP.Dsalidap;
 import Datos.FinTurnoDTO;

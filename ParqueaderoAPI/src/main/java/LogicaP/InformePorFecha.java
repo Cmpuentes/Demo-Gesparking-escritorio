@@ -1,7 +1,7 @@
 package LogicaP;
 
 import Datos.InformeDetalleDTO;
-import Logica.ConfiguradorApi;
+import Configuracion.ConfiguradorApi;
 import com.google.gson.Gson;
 import com.google.gson.reflect.TypeToken;
 import java.awt.Desktop;

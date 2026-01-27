@@ -1,5 +1,6 @@
 package Logica;
 
+import Configuracion.ConfiguradorApi;
 import Datos.EmpleadoAdminDTO;
 import Datos.EmpleadoAdministrativoDTO;
 import Datos.EmpleadoLoginRequestDTO;

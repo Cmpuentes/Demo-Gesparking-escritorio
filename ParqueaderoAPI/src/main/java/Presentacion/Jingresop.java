@@ -4,7 +4,7 @@ import LogicaP.Tiempopro;
 import DatosP.Dingresop;
 import Diseños.Estilo_tablas;
 import Logica.BloqueoService;
-import Logica.ConfiguradorApi;
+import Configuracion.ConfiguradorApi;
 import Logica.IngresoService;
 import LogicaP.AplicarIcono;
 import java.awt.event.KeyEvent;
